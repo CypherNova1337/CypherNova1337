@@ -7,6 +7,27 @@
 
 ---
 
+### `cat /etc/advisories`
+
+Credited finder on five published GitHub Security Advisories in **Perses**, a CNCF Sandbox observability project.
+
+| | Finding | Severity |
+|---|---|---|
+| [GHSA-58wc-w2cq-7vf3](https://github.com/perses/perses/security/advisories/GHSA-58wc-w2cq-7vf3) | SSRF in the datasource proxy — unauthenticated, reaches loopback, link-local and cloud metadata | **Critical 9.3** |
+| [GHSA-9xx5-fhvg-w85w](https://github.com/perses/perses/security/advisories/GHSA-9xx5-fhvg-w85w) | Stored and reflected XSS via dashboard and panel link URLs | **Critical 9.3** |
+| [GHSA-j8hv-r356-hfw6](https://github.com/perses/perses/security/advisories/GHSA-j8hv-r356-hfw6) | Unauthenticated full-database deletion via a single request | **Critical 9.1** |
+| [GHSA-r457-39g6-wpc6](https://github.com/perses/perses/security/advisories/GHSA-r457-39g6-wpc6) | SQL proxy read-only restriction bypass | High 8.1 |
+| [GHSA-63qw-3pm6-j4f3](https://github.com/perses/perses/security/advisories/GHSA-63qw-3pm6-j4f3) | Bypass of the list-endpoint path traversal fix | High |
+
+**Upstream fixes, merged:**
+
+- [PR #4535](https://github.com/perses/perses/pull/4535) — I wrote the patch for the SQL proxy bypass I reported. Rejects the file-writing SELECT forms that execute inside a read-only transaction, with a regression suite covering CTE, newline and whitespace-evasion variants alongside positive controls. Merged to v0.55.1.
+- [PR #4512](https://github.com/perses/perses/pull/4512) — the project's security considerations documentation. Authentication-disabled default, datasource proxy behaviour, how referenced secrets attach to proxied requests, secret encryption at rest, least-privilege guidance for SQL backends.
+
+Find it, fix it, document it. Three different skills.
+
+---
+
 ### `whoami`
 
 Just another soul who remembers the dial-up handshake and the glow of phosphor green text in dimly lit rooms. Back when knowledge wasn't locked behind paywalls, and #hack channels on IRC were buzzing with actual collaboration, not course advertisements. The landscape's changed, flooded with script-kiddie tutorials and overpriced "secrets."
@@ -19,7 +40,7 @@ Just another soul who remembers the dial-up handshake and the glow of phosphor g
 
 Been spelunking in the digital trenches for a while. My toolkit includes, but isn't limited to:
 
-* `Web Application Shenanigans`: Poking at HTTP/S, finding logic flaws, hunting XSS, SQLi, and the usual suspects. **(Primary focus on GitHub - it's a target-rich environment for learning!)**
+- `Web Application Shenanigans`: HTTP/S, authorization logic, injection, SSRF, path traversal and the normalization confusion between proxies and their backends. Most of what I report is a guard that exists and doesn't hold, or a fix that shipped and didn't close the class.
 * `RF/SDR Sorcery`: Listening to the airwaves, decoding signals, understanding protocols that don't use TCP/IP.
 * `Software Archaeology`: Reversing binaries, debugging, understanding compiled mysteries.
 * `Hardware Whispering`: Talking to silicon via JTAG/UART, dumping firmware, bending hardware to do unintended things.
