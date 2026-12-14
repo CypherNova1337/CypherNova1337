@@ -69,6 +69,16 @@ But if something of mine was actually useful to you — a tool you run, a repo I
 
 ---
 
+### `nc cyphernova 1337`
+
+Telegram is where I answer directly. Questions, findings, or a repo you want a second pair of eyes on — it's open.
+
+[![Telegram](https://img.shields.io/badge/telegram-@Cyphernova1337-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/Cyphernova1337)
+
+> **This is the only account that's me.** Anyone else using this handle isn't — and per the section above, I will never DM you asking for money, credentials, or access.
+
+---
+
 ### `// System Message`
 
 > "The best hacks are the ones that make people think, not just the ones that grant access."
